@@ -2,33 +2,36 @@
 
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
-import { Star, Play, X, ChevronLeft, ChevronRight, Volume2, VolumeX, CheckCircle2, ArrowRight } from "lucide-react";
+import { Star, Play, X, ChevronLeft, ChevronRight, CheckCircle2, ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface VideoStory {
     id: number;
-    src: string;
-    poster: string;
+    youtubeId: string;
     title: string;
     pet: string;
     location: string;
     rating: number;
 }
 
-// Compressed (~3-7 MB each). Cards show only the poster image; a video file
-// is downloaded only when a visitor taps a card, to keep bandwidth low.
+// Testimonial videos are YouTube Shorts on the Deepet Services channel, so
+// they stream from YouTube and cost no Vercel bandwidth. To add or swap a
+// video, put its Shorts ID (the part after /shorts/) here.
 const VIDEO_TESTIMONIALS: VideoStory[] = [
-    { id: 1, src: "/videos/img_1834.mp4", poster: "/videos/img_1834.jpg", title: "Home Vet Visit & Routine Checkup", pet: "Dog Care", location: "Gurgaon", rating: 4.9 },
-    { id: 2, src: "/videos/img_1844.mp4", poster: "/videos/img_1844.jpg", title: "Friendly Vet at Our Home", pet: "Furry Friend", location: "Faridabad", rating: 4.8 },
-    { id: 3, src: "/videos/img_1847.mp4", poster: "/videos/img_1847.jpg", title: "Professional Veterinary Service", pet: "Happy Dog", location: "Noida", rating: 4.7 },
-    { id: 4, src: "/videos/img_1848.mp4", poster: "/videos/img_1848.jpg", title: "Safe & Relaxed Home Visit", pet: "Dog Care", location: "Delhi", rating: 4.8 },
+    { id: 1, youtubeId: "eQBKkfuLQGU", title: "Why Pet Parents Trust Deepet Services", pet: "Real Customers", location: "Delhi NCR", rating: 4.9 },
+    { id: 2, youtubeId: "GFOPDpAUCM0", title: "Happy Pet Parents, Happy Pets!", pet: "Pet Parents", location: "Delhi NCR", rating: 4.8 },
+    { id: 3, youtubeId: "rOC-MV3WIWM", title: "Real Stories, Happy Tails!", pet: "Pet Stories", location: "Delhi NCR", rating: 4.9 },
+    { id: 4, youtubeId: "vkM_oxADvTc", title: "Trusted by Pet Parents Across Delhi NCR", pet: "Testimonial", location: "Delhi NCR", rating: 4.8 },
+    { id: 5, youtubeId: "sETSYC55IY0", title: "From Care to Comfort: What Pet Parents Say", pet: "Pet Care", location: "Delhi NCR", rating: 4.9 },
 ];
+
+const thumbnailUrl = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+const embedUrl = (id: string) =>
+    `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0&modestbranding=1`;
 
 export function Testimonials() {
     const [activeVideoIndex, setActiveVideoIndex] = useState<number | null>(null);
-    const [isMuted, setIsMuted] = useState(false);
     const scrollContainerRef = useRef<HTMLDivElement>(null);
-    const modalVideoRef = useRef<HTMLVideoElement>(null);
 
     const scroll = (direction: "left" | "right") => {
         if (!scrollContainerRef.current) return;
@@ -141,7 +144,7 @@ export function Testimonials() {
                             {/* Native Video Element for 9:16 Preview */}
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
-                                src={story.poster}
+                                src={thumbnailUrl(story.youtubeId)}
                                 alt={story.title}
                                 loading="lazy"
                                 decoding="async"
@@ -216,16 +219,13 @@ export function Testimonials() {
                             className="relative w-full max-w-[340px] sm:max-w-[360px] aspect-[9/16] bg-black rounded-3xl overflow-hidden shadow-2xl border border-white/20 flex flex-col justify-between"
                         >
                             {/* Video */}
-                            <video
-                                ref={modalVideoRef}
-                                src={VIDEO_TESTIMONIALS[activeVideoIndex].src}
-                                poster={VIDEO_TESTIMONIALS[activeVideoIndex].poster}
-                                preload="auto"
-                                autoPlay
-                                playsInline
-                                controls
-                                muted={isMuted}
-                                className="w-full h-full object-cover"
+                            <iframe
+                                key={VIDEO_TESTIMONIALS[activeVideoIndex].youtubeId}
+                                src={embedUrl(VIDEO_TESTIMONIALS[activeVideoIndex].youtubeId)}
+                                title={VIDEO_TESTIMONIALS[activeVideoIndex].title}
+                                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                                allowFullScreen
+                                className="absolute inset-0 w-full h-full border-0"
                             />
 
                             {/* Top Bar Overlay */}
@@ -242,14 +242,6 @@ export function Testimonials() {
                                 </div>
 
                                 <div className="flex items-center gap-2 pointer-events-auto">
-                                    <button
-                                        type="button"
-                                        onClick={() => setIsMuted(!isMuted)}
-                                        aria-label="Toggle mute"
-                                        className="w-8 h-8 rounded-full bg-black/60 text-white backdrop-blur-md flex items-center justify-center hover:bg-black/90 transition-colors cursor-pointer"
-                                    >
-                                        {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
-                                    </button>
                                     <button
                                         type="button"
                                         onClick={() => setActiveVideoIndex(null)}
