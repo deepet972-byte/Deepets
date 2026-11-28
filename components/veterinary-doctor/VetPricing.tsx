@@ -6,14 +6,14 @@ import { useState } from "react";
 
 const DOG_VET_PLANS = [
     {
-        title: "Dog Veterinary Services",
-        price: "799",
+        title: "Vet Home Visit & Consultation",
+        price: "499",
         desc: "General veterinary check-up and diagnostics",
-        features: ["Rapid Kit Test for Parvo", "Distemper", "Puppy DP", "Anti Rabies", "DHPPIL (10 in 1)", "Kennel Cough", "Canine Corona", "Consultation", "Deworming", "Tricat"]
+        features: ["Rapid Kit Test for Parvo", "Distemper", "Puppy DP", "Anti Rabies", "9-in-1 (DHPPiL)", "Kennel Cough", "Canine Corona", "Consultation", "Deworming", "Tricat"]
     },
     {
         title: "Puppy Vaccination Package",
-        price: "6,499",
+        price: "7,499",
         desc: "Complete vaccination set from 35th to 120th day",
         features: ["35th day Puppy DP", "50th day DHPPIL", "60th day Canine Corona", "71th day DHPPIL (booster)", "90th day Canine Corona (booster)", "90th day Anti Rabies", "120th day Anti Rabies (booster)", "120th day Kennel Cough", "Deworming"]
     },
@@ -25,13 +25,13 @@ const DOG_VET_PLANS = [
     },
     {
         title: "Single Vaccine: Anti Rabies",
-        price: "799",
+        price: "1,000",
         desc: "Anti-Rabies Vaccination for Puppies & Adult Dogs",
         features: ["Anti Rabies Vaccine", "Professional Admin", "Certification"]
     },
     {
         title: "Single Vaccine: Canine Corona",
-        price: "1,199",
+        price: "1,300",
         desc: "Canine Corona Shots for Dogs",
         features: ["Canine Corona Vaccine", "Professional Admin", "Certification"]
     }
@@ -40,21 +40,21 @@ const DOG_VET_PLANS = [
 const CAT_VET_PLANS = [
     {
         title: "Anti-Rabies Single Dose",
-        price: "799",
+        price: "1,000",
         desc: "Anti-Rabies Shots For Cats",
         features: ["Anti Rabies Vaccine", "Professional Admin", "Certification"]
     },
     {
         title: "Kitten Vaccination Package",
-        price: "3,999",
+        price: "4,799",
         desc: "Shield for your kittens from 60th to 125th day",
         features: ["60th day Tricat", "90th day Tricat (booster)", "95th day Anti Rabies", "125th day Anti Rabies (booster)", "Deworming"]
     },
     {
         title: "Cat Vaccination Package",
-        price: "1,799",
+        price: "2,199",
         desc: "Essential annual package for adult cats",
-        features: ["Tricat", "Anti Rabies", "Deworming shots"]
+        features: ["Tricat", "Anti Rabies", "Deworming"]
     }
 ];
 

@@ -4,18 +4,19 @@ import Link from "next/link";
 import Image from "next/image";
 import { Stethoscope, Syringe, Building2, Video, AlertCircle, ArrowRight, Sparkles, CheckCircle2 } from "lucide-react";
 import { motion } from "framer-motion";
+import { SnapCarousel } from "@/components/ui/SnapCarousel";
 
 const SERVICES = [
     {
         title: "Veterinary Consultation",
         highlight: "Home Diagnosis & Vitals",
-        description: "Complete physical exam, vitals check, illness diagnosis, and prescription at your home.",
+        description: "Complete physical exam, vitals check, illness diagnosis, and treatment plan at your home.",
         icon: Stethoscope,
     },
     {
         title: "Doorstep Vaccinations",
         highlight: "100% Cold-Chain Certified",
-        description: "Anti-Rabies, DHPPIL 7-in-1, and Tricat vaccines with digital health cards.",
+        description: "Doorstep vaccination services for puppies, adult dogs, kittens, and cats, with digital vaccination records.",
         icon: Syringe,
     },
     {
@@ -33,18 +34,18 @@ const SERVICES = [
     {
         title: "Emergency Medical Care",
         highlight: "Priority Doorstep Dispatch",
-        description: "Immediate emergency attention for fever, poisoning, trauma, or sudden illness.",
+        description: "Emergency veterinary care for fever, injury, toxic exposure, or sudden illness.",
         icon: AlertCircle,
     },
 ];
 
 export function Services() {
     return (
-        <section id="services" className="py-12 lg:py-16 bg-white relative overflow-hidden">
+        <section id="services" className="py-10 lg:py-12 bg-white relative overflow-hidden">
             <div className="container mx-auto px-4 md:px-6 relative z-10 max-w-7xl">
 
                 {/* Section Header */}
-                <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
+                <div className="text-center max-w-2xl mx-auto mb-6 space-y-2">
                     <div className="inline-flex items-center gap-2 text-[#003451] text-xs font-bold uppercase tracking-wider">
                         <span className="w-2 h-2 rounded-full bg-[#bfe37f]" />
                         <span>All Pet Services</span>
@@ -59,8 +60,13 @@ export function Services() {
                     </p>
                 </div>
 
-                {/* Compact Green Themed Card Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+                {/* Swipeable on phones, card grid from tablet up */}
+                <SnapCarousel
+                    ariaLabel="Our services"
+                    itemClassName="w-[82%] sm:w-[320px] [&>*]:h-full"
+                    gridFrom="md"
+                    gridClassName="md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch"
+                >
 
                     {SERVICES.map((service, idx) => {
                         const Icon = service.icon;
@@ -135,7 +141,7 @@ export function Services() {
                             </h3>
 
                             <p className="text-[#003451]/90 text-xs sm:text-sm leading-relaxed mb-4">
-                                Schedule a Visit with our expert vets and staff to keep your pet happy and healthy. Starting at just <strong>₹199/-</strong>.
+                                Schedule a Visit with our expert vets and staff to keep your pet happy and healthy. Starting at just <strong>₹199/-</strong>*<br /><span className="text-[11px] opacity-80">*₹199 visit at select locations; standard visit &amp; consultation ₹499.</span>
                             </p>
                         </div>
 
@@ -162,7 +168,7 @@ export function Services() {
                         </div>
                     </motion.article>
 
-                </div>
+                </SnapCarousel>
             </div>
         </section>
     );

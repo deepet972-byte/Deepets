@@ -15,12 +15,12 @@ const ADVANTAGES = [
 
 export function WhyHomeVisit() {
     return (
-        <section id="why-home-visit" className="py-12 lg:py-16 bg-white overflow-hidden relative">
+        <section id="why-home-visit" className="py-8 lg:py-12 bg-white overflow-hidden relative">
             <div className="container mx-auto px-4 md:px-6 max-w-7xl relative z-10">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
 
-                    {/* Left: Clean Matching Height Image (Image 1 - The In-Home Advantage) */}
-                    <div className="lg:col-span-6 flex flex-col h-full min-h-[340px] lg:min-h-full">
+                    {/* Left: Image - desktop only, hidden on phones to save scrolling */}
+                    <div className="hidden lg:flex lg:col-span-6 flex-col h-full lg:min-h-full">
                         <div className="relative w-full h-full min-h-[340px] aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto rounded-3xl overflow-hidden shadow-xl shadow-slate-200/70 border border-slate-100 bg-slate-50 group">
                             <Image
                                 src="/heroimages/in-home-advantage.jpg"
@@ -34,15 +34,15 @@ export function WhyHomeVisit() {
                     </div>
 
                     {/* Right: Why Choose Home Pet Care Details */}
-                    <div className="lg:col-span-6 flex flex-col justify-between space-y-6 py-2">
+                    <div className="lg:col-span-6 flex flex-col justify-between space-y-4 lg:space-y-6 py-2">
 
-                        <div className="space-y-4">
+                        <div className="space-y-2.5 lg:space-y-4">
                             <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#95c93d]">
                                 <span className="w-2 h-2 rounded-full bg-[#bfe37f]" />
                                 <span>The In-Home Advantage</span>
                             </div>
 
-                            <h2 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-serif font-bold text-[#003451] leading-[1.2] tracking-tight">
+                            <h2 className="text-[1.7rem] sm:text-4xl lg:text-[2.65rem] font-serif font-bold text-[#003451] leading-[1.2] tracking-tight">
                                 Why Pet Parents Prefer <br className="hidden sm:inline" />
                                 <span className="text-[#95c93d]">In-Home Vet Visits</span>
                             </h2>
@@ -52,14 +52,14 @@ export function WhyHomeVisit() {
                             </p>
                         </div>
 
-                        {/* 6 Clean Checklist Points */}
-                        <div className="space-y-3.5 my-2">
+                        {/* 6 checklist points: two columns on phones, one on desktop */}
+                        <div className="grid grid-cols-2 lg:grid-cols-1 gap-x-3 gap-y-2.5 lg:gap-y-3.5 my-1">
                             {ADVANTAGES.map((text, idx) => (
-                                <div key={idx} className="flex items-center gap-3">
+                                <div key={idx} className="flex items-center gap-2 lg:gap-3">
                                     <div className="flex-shrink-0 text-[#218dcc]">
-                                        <CheckCircle2 className="w-5 h-5" />
+                                        <CheckCircle2 className="w-4 h-4 lg:w-5 lg:h-5" />
                                     </div>
-                                    <span className="text-slate-700 font-medium text-sm sm:text-base">
+                                    <span className="text-slate-700 font-medium text-[13px] sm:text-base leading-snug">
                                         {text}
                                     </span>
                                 </div>

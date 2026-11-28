@@ -11,8 +11,8 @@ import { CITIES } from "@/lib/constants";
 const benefits = [
     "Licensed & Background-Verified Veterinarians",
     "Comprehensive Physical Exam & Vitals Check",
-    "Digital Prescription Sent to WhatsApp",
-    "All Travel Charges Included in ₹199"
+    "Digital Treatment Plan Sent to WhatsApp",
+    "All Travel Charges Included"
 ];
 
 export function BookingSection() {
@@ -98,7 +98,7 @@ export function BookingSection() {
     };
 
     return (
-        <section id="book" className="py-12 lg:py-16 relative overflow-hidden bg-slate-50/80">
+        <section id="book" className="py-6 lg:py-16 relative overflow-hidden bg-slate-50/80">
             {/* Background Glows */}
             <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#2894ba]/5 rounded-full blur-3xl pointer-events-none" />
             <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-[#bfe37f]/10 rounded-full blur-3xl pointer-events-none" />
@@ -108,8 +108,8 @@ export function BookingSection() {
                 <div className="max-w-5xl mx-auto">
                     <div className="bg-white rounded-3xl shadow-xl shadow-slate-200/70 border border-slate-200/80 flex flex-col md:flex-row overflow-hidden items-stretch">
 
-                        {/* Left Panel: High Trust Branding */}
-                        <div className="md:w-[40%] bg-gradient-to-br from-[#003451] via-[#0b3e5b] to-[#133d39] relative overflow-hidden text-white p-7 sm:p-9 lg:p-10 flex flex-col justify-between">
+                        {/* Left Panel: High Trust Branding (tablet/desktop only; phones go straight to the form) */}
+                        <div className="hidden md:flex md:w-[40%] bg-gradient-to-br from-[#003451] via-[#0b3e5b] to-[#133d39] relative overflow-hidden text-white p-7 sm:p-9 lg:p-10 flex-col justify-between">
                             {/* Ambient Glows */}
                             <div className="absolute top-0 right-0 w-64 h-64 bg-[#bfe37f]/15 rounded-full blur-2xl pointer-events-none" />
                             <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#2894ba]/20 rounded-full blur-2xl pointer-events-none" />
@@ -165,18 +165,18 @@ export function BookingSection() {
                         </div>
 
                         {/* Right Panel: Re-imagined Booking Experience */}
-                        <div className="md:w-[60%] p-6 sm:p-8 lg:p-9 bg-white flex flex-col justify-between">
+                        <div className="md:w-[60%] p-5 sm:p-8 lg:p-9 bg-white flex flex-col justify-between">
                             <div>
                                 {/* Header with Price Badge */}
                                 <div className="flex flex-wrap items-center justify-between gap-2 mb-5 pb-4 border-b border-slate-100">
                                     <div>
                                         <h4 className="text-xl sm:text-2xl font-serif font-bold text-[#003451]">Enter Pet & Slot Details</h4>
-                                        <p className="text-slate-500 text-xs mt-0.5">Instant confirmation • No advance fee</p>
+                                        <p className="text-slate-500 text-xs mt-0.5">Instant confirmation • No advance fee • *₹199 at select locations</p>
                                     </div>
                                     <div className="text-right">
                                         <span className="text-xs font-bold text-slate-400 line-through mr-1.5">₹499</span>
                                         <span className="text-base sm:text-lg font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">
-                                            ₹199 Only
+                                            ₹199*
                                         </span>
                                     </div>
                                 </div>

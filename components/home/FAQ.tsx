@@ -8,15 +8,15 @@ import Link from "next/link";
 const FAQS = [
     {
         question: "How much does a home veterinary visit cost?",
-        answer: "Our first home consultation is priced at an introductory flat rate of ₹199/- across Delhi NCR. This includes travel, complete physical examination of vitals (heart, lungs, temperature, coat, eyes, ears), and a personalized digital prescription with diet advice. No hidden doorstep fees."
+        answer: "A standard home visit and consultation is ₹499. At select locations we offer an introductory first visit at ₹199. This includes travel, complete physical examination of vitals (heart, lungs, temperature, coat, eyes, ears), and a personalized digital prescription with diet advice. No hidden doorstep fees."
     },
     {
         question: "How fast can a veterinarian arrive at my doorstep?",
         answer: "We offer both scheduled and same-day priority visits. On average, our mobile veterinarians arrive within 60 to 90 minutes of booking confirmation, depending on your locality in Delhi, Gurgaon, Noida, or Faridabad."
     },
     {
-        question: "What equipment and medicines does the vet bring along?",
-        answer: "Our doctors travel with a sterile medical kit containing diagnostic tools (stethoscope, digital thermometer, otoscope), essential injectable medications (antipyretics, anti-emetics, painkillers, antibiotics), IV sets, wound dressing materials, and certified cold-chain vaccines."
+        question: "What equipment and clinical supplies does the vet bring along?",
+        answer: "Our doctors travel with a sterile clinical kit: diagnostic tools (stethoscope, digital thermometer, otoscope), first-aid and wound-care supplies, IV sets, and cold-chain stored vaccines. Every treatment is given by the vet in person during the visit."
     },
     {
         question: "What if my pet needs surgery, hospitalisation, or advanced diagnostics?",
@@ -33,14 +33,15 @@ const FAQS = [
 ];
 
 export function FAQ() {
-    const [openIndex, setOpenIndex] = useState<number | null>(0);
+    // All questions start closed to keep the page short; tap one to open it.
+    const [openIndex, setOpenIndex] = useState<number | null>(null);
 
     return (
-        <section id="faq" className="py-10 lg:py-14 bg-white relative overflow-hidden">
+        <section id="faq" className="py-8 lg:py-14 bg-white relative overflow-hidden">
             <div className="container mx-auto px-4 md:px-6 max-w-4xl relative z-10">
 
                 {/* Section Header */}
-                <div className="text-center max-w-2xl mx-auto mb-8 space-y-2">
+                <div className="text-center max-w-2xl mx-auto mb-5 md:mb-8 space-y-2">
                     <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 border border-slate-200/80 text-[#003451] text-xs font-bold uppercase tracking-wider">
                         <HelpCircle className="w-3.5 h-3.5 text-emerald-600" />
                         <span>Frequently Asked Questions</span>
@@ -56,7 +57,7 @@ export function FAQ() {
                 </div>
 
                 {/* FAQ Accordion */}
-                <div className="space-y-3 mb-10">
+                <div className="space-y-2 md:space-y-2.5 md:mb-8">
                     {FAQS.map((faq, index) => {
                         const isOpen = openIndex === index;
                         return (
@@ -71,9 +72,9 @@ export function FAQ() {
                                 <button
                                     type="button"
                                     onClick={() => setOpenIndex(isOpen ? null : index)}
-                                    className="flex items-center justify-between w-full text-left p-5 sm:p-6 group cursor-pointer"
+                                    className="flex items-center justify-between w-full text-left px-4 py-3.5 sm:px-5 sm:py-4 group cursor-pointer"
                                 >
-                                    <span className={`text-base sm:text-lg font-serif font-bold pr-4 transition-colors ${
+                                    <span className={`text-[15px] sm:text-base font-serif font-bold pr-4 transition-colors ${
                                         isOpen ? "text-[#003451]" : "text-slate-800 group-hover:text-[#2894ba]"
                                     }`}>
                                         {faq.question}
@@ -94,7 +95,7 @@ export function FAQ() {
                                             transition={{ duration: 0.25 }}
                                             className="overflow-hidden"
                                         >
-                                            <div className="px-5 sm:px-6 pb-6 pt-1 text-slate-600 text-sm sm:text-base leading-relaxed border-t border-slate-200/50">
+                                            <div className="px-4 sm:px-5 pb-4 pt-2 text-slate-600 text-sm leading-relaxed border-t border-slate-200/50">
                                                 {faq.answer}
                                             </div>
                                         </motion.div>
@@ -106,7 +107,8 @@ export function FAQ() {
                 </div>
 
                 {/* Bottom Assistance Banner */}
-                <div className="rounded-3xl bg-gradient-to-br from-[#003451] via-[#0b3e5b] to-[#133d39] text-white p-8 sm:p-10 shadow-xl border border-[#2894ba]/30 flex flex-col md:flex-row items-center justify-between gap-6">
+                {/* Hidden on phones: the sticky Call / WhatsApp bar already covers this */}
+                <div className="hidden md:flex rounded-3xl bg-gradient-to-br from-[#003451] via-[#0b3e5b] to-[#133d39] text-white p-6 sm:p-8 shadow-xl border border-[#2894ba]/30 flex-col md:flex-row items-center justify-between gap-6">
                     <div className="space-y-1.5 text-center md:text-left">
                         <span className="text-xs font-bold text-[#bfe37f] uppercase tracking-wider">
                             24/7 Helpline Available

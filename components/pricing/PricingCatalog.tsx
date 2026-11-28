@@ -12,16 +12,17 @@ interface PriceItem {
 }
 
 const VETERINARY_ITEMS: PriceItem[] = [
-    { name: "Vet Consultation", price: "₹199", popular: true },
-    { name: "Vet Doctor Home Visit", price: "₹799" },
-    { name: "Anti Rabies Vaccine", price: "₹799" },
-    { name: "DHPPIL (10 in 1)", price: "₹1199" },
-    { name: "Puppy DP Vaccine", price: "₹1199" },
-    { name: "Tricat Cat Vaccine", price: "₹1199" },
-    { name: "Canine Corona Vaccine", price: "₹1199" },
-    { name: "Kennel Cough Vaccine", price: "₹1499" },
-    { name: "Rapid Kit Test for Parvo", price: "₹1199" },
-    { name: "Rapid Kit Test for Distemper", price: "₹1199" },
+    { name: "Vet Home Visit & Consultation", price: "₹499", popular: true },
+    { name: "Home Visit Offer (select locations only)*", price: "₹199" },
+    { name: "Blood Test (CBC, LFT & KFT)", price: "₹2,500" },
+    { name: "Anti Rabies Vaccine", price: "₹1,000" },
+    { name: "9-in-1 Vaccine (DHPPiL)", price: "₹1,300" },
+    { name: "Canine Corona Vaccine", price: "₹1,300" },
+    { name: "Kennel Cough Vaccine", price: "₹1,500" },
+    { name: "Tricat Cat Vaccine", price: "₹1,500" },
+    { name: "Puppy DP Vaccine", price: "₹1,199" },
+    { name: "Rapid Kit Test for Parvo", price: "₹1,199" },
+    { name: "Rapid Kit Test for Distemper", price: "₹1,199" },
     { name: "Deworming - Puppy/Adult", price: "₹299/499" },
 ];
 
@@ -53,7 +54,7 @@ const PACKAGES = [
         subtitle: "Annual booster & essential immunization",
         features: [
             "Anti Rabies",
-            "DHPPIL (7-in-1 / 10-in-1)",
+            "9-in-1 (DHPPiL)",
             "Canine Corona",
             "Kennel Cough",
             "Deworming"
@@ -71,6 +72,19 @@ const PACKAGES = [
             "90th day Tricat (booster)",
             "95th day Anti Rabies",
             "125th day Anti Rabies (booster)",
+            "Deworming"
+        ],
+        popular: false,
+        theme: "bg-white text-[#003451] border-slate-200",
+        btnTheme: "bg-[#003451] text-white hover:bg-[#133d39]"
+    },
+    {
+        name: "Cat Vaccination",
+        price: "₹2,199",
+        subtitle: "Annual protection for adult cats",
+        features: [
+            "Tricat",
+            "Anti Rabies",
             "Deworming"
         ],
         popular: false,
@@ -102,7 +116,7 @@ export function PricingCatalog() {
                     </div>
 
                     {/* 3 Package Cards with ALL CTAs ANCHORED DOWN AT THE BOTTOM */}
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch max-w-6xl mx-auto">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch max-w-7xl mx-auto">
                         {PACKAGES.map((pkg, idx) => (
                             <motion.div
                                 key={pkg.name}

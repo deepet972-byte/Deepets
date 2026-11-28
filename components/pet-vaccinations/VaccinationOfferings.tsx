@@ -5,15 +5,15 @@ import { Syringe, Activity, ShieldPlus, Heart, Thermometer, TestTube2, Bone } fr
 
 export function VaccinationOfferings() {
     const dogOfferings = [
-        { name: "Rapid Kit Test for Parvo", price: "Rs. 1199", icon: Activity },
-        { name: "Rapid Kit Test for Distemper", price: "Rs. 1999", icon: Activity },
-        { name: "Puppy DP", price: "Rs. 1199", icon: Heart },
-        { name: "Anti Rabies", price: "Rs. 799", icon: ShieldPlus },
-        { name: "DHPPIL (10 in 1)", price: "Rs. 1199", icon: Syringe },
-        { name: "Kennel Cough", price: "Rs. 1499", icon: Thermometer },
-        { name: "Canine Corona", price: "Rs. 1199", icon: Syringe },
-        { name: "Deworming - puppy/adult", price: "Rs. 299/499", icon: Bone },
-        { name: "Consultation", price: "Rs. 799", icon: TestTube2 }
+        { name: "Vet Home Visit & Consultation", price: "Rs. 499", icon: TestTube2 },
+        { name: "Blood Test (CBC, LFT & KFT)", price: "Rs. 2,500", icon: Activity },
+        { name: "Anti Rabies", price: "Rs. 1,000", icon: ShieldPlus },
+        { name: "9-in-1 (DHPPiL)", price: "Rs. 1,300", icon: Syringe },
+        { name: "Canine Corona", price: "Rs. 1,300", icon: Syringe },
+        { name: "Kennel Cough", price: "Rs. 1,500", icon: Thermometer },
+        { name: "Tricat (Cats)", price: "Rs. 1,500", icon: Heart },
+        { name: "Rapid Kit Test for Parvo", price: "Rs. 1,199", icon: Activity },
+        { name: "Deworming - puppy/adult", price: "Rs. 299/499", icon: Bone }
     ];
 
     return (

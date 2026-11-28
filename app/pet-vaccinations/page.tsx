@@ -12,7 +12,7 @@ import { SeoHead } from "@/components/seo/SeoHead";
 export default function PetVaccinationsPage() {
     return (
         <main className="min-h-screen">
-            <SeoHead uri="pet-vaccinations" fallback={{ title: "#1 Doorstep Pet Vaccination Delhi NCR | Vet Visit At Home", description: "Expert at-home pet vaccinations for dogs & cats. Puppy & adult packages starting from ₹1,799. Certified vet surgeons, 24/7 support across Delhi, Noida, Gurgaon." }} />
+            <SeoHead uri="pet-vaccinations" fallback={{ title: "#1 Doorstep Pet Vaccination Delhi NCR | Vet Visit At Home", description: "Expert at-home pet vaccinations for dogs & cats. Puppy, kitten & adult packages starting from ₹2,199. Certified vet surgeons, 24/7 support across Delhi, Noida, Gurgaon." }} />
             <Navbar />
             <VaccinationHero />
             <VaccinationIntro />

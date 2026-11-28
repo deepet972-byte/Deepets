@@ -8,7 +8,6 @@ import {
     Zap,
     Utensils,
     Brain,
-    ShoppingBag,
     ChevronRight
 } from "lucide-react";
 
@@ -42,11 +41,6 @@ const SERVICES = [
         icon: Brain,
         title: "Behavioural Counseling",
         desc: "Address signs of anxiety or aggression through customized training and expert guidance. We help you understand the root causes to improve your pet's stress-free life."
-    },
-    {
-        icon: ShoppingBag,
-        title: "Pet Pharmacy",
-        desc: "Fully stocked with trusted medications, supplements, and preventatives. All sourced from trusted suppliers ensuring quality and safety for your pet's pharmaceutical needs."
     }
 ];
 

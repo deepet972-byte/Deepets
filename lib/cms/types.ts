@@ -133,3 +133,16 @@ export type CmsPageSeo = {
     schemaJson: string;
     updatedAt?: string;
 };
+
+/** recentBookings/{id} — real bookings shown in the strip under the homepage hero (Admin → Recent Bookings) */
+export type CmsRecentBooking = {
+    id: string;
+    /** Shown publicly — first name + last initial, e.g. "Madhu V." */
+    name: string;
+    /** Area / sector, e.g. "Gurgaon Sec 45" */
+    area: string;
+    service: string;
+    pet?: string;
+    /** Booking date, YYYY-MM-DD */
+    date: string;
+};

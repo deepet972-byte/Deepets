@@ -25,6 +25,7 @@ import {
 import type { Lead, AdminSettings } from '@/lib/leadTypes';
 import { BlogManager } from '@/components/admin/BlogManager';
 import { GalleryManager } from '@/components/admin/GalleryManager';
+import { RecentBookingsManager } from '@/components/admin/RecentBookingsManager';
 import { SiteSettingsForm } from '@/components/admin/SiteSettingsForm';
 import { PagesEditor } from '@/components/admin/PagesEditor';
 import { SeoManager } from '@/components/admin/SeoManager';
@@ -97,6 +98,7 @@ type AdminTab =
     | 'contacts'
     | 'blogs'
     | 'gallery'
+    | 'bookings'
     | 'site'
     | 'pages'
     | 'seo'
@@ -553,6 +555,7 @@ export default function AdminDashboardPage() {
         { id: 'contacts', label: `Contacts (${stats.contacts})` },
         { id: 'blogs', label: 'Blogs' },
         { id: 'gallery', label: 'Gallery' },
+        { id: 'bookings', label: 'Recent Bookings' },
         { id: 'site', label: 'Website Info' },
         { id: 'pages', label: 'Pages' },
         { id: 'seo', label: 'SEO' },
@@ -1167,6 +1170,7 @@ export default function AdminDashboardPage() {
 
                 {activeTab === 'blogs' && <BlogManager />}
                 {activeTab === 'gallery' && <GalleryManager />}
+                {activeTab === 'bookings' && <RecentBookingsManager />}
                 {activeTab === 'site' && <SiteSettingsForm />}
                 {activeTab === 'pages' && <PagesEditor />}
                 {activeTab === 'seo' && <SeoManager />}

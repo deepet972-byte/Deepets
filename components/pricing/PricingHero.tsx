@@ -86,6 +86,7 @@ export function PricingHero() {
                                     <span className="text-sm text-white/50 line-through">₹499</span>
                                 </div>
                                 <p className="text-xs text-white/70 mt-1">Complete Home Veterinary Checkup & Vitals</p>
+                                <p className="text-[11px] text-white/50 mt-0.5">*₹199 at select locations only. Standard visit &amp; consultation ₹499.</p>
                             </div>
 
                             <div className="pt-2">

@@ -88,7 +88,7 @@ export function VaccinationDetails() {
                             {[
                                 "No.1 Veterinary Services Provider in Delhi NCR",
                                 "Verified & Certified Vet Doctors with Background Checks",
-                                "Easily Accessible Clinic & Online Consultations",
+                                "Easily Accessible Clinic & Doorstep Visits",
                                 "24/7 Support for all Pet Health Concerns"
                             ].map((item, idx) => (
                                 <div key={idx} className="flex items-center gap-3">

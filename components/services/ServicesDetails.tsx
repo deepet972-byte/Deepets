@@ -51,7 +51,7 @@ export function ServicesDetails() {
                                 <div className="space-y-2 text-center md:text-left">
                                     <p className="text-[#bfe37f] font-black uppercase tracking-[0.2em] text-xs">Home Consultation Offer</p>
                                     <h3 className="text-4xl font-serif font-bold">Starting from ₹199</h3>
-                                    <p className="text-white/50 text-sm italic">* All travel included - No hidden charges!</p>
+                                    <p className="text-white/50 text-sm italic">* At select locations. Standard visit &amp; consultation ₹499. All travel included.</p>
                                 </div>
                                 <div className="w-px h-16 bg-white/10 hidden md:block" />
                                 <button className="bg-[#bfe37f] text-[#003451] px-8 py-4 rounded-2xl font-black uppercase tracking-widest text-sm hover:scale-105 transition-all">

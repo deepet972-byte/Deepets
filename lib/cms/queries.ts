@@ -5,6 +5,7 @@ import { SITE_URL, siteUrl } from "@/lib/site";
 import { SITE_PAGES } from "./sitePages";
 import type {
     CmsGalleryItem,
+    CmsRecentBooking,
     CmsPage,
     CmsPageSeo,
     CmsPost,
@@ -31,6 +32,7 @@ export const CMS_TAGS = {
     site: "cms-site",
     posts: "cms-posts",
     gallery: "cms-gallery",
+    bookings: "cms-bookings",
     pages: "cms-pages",
     seo: "cms-seo",
 } as const;
@@ -184,6 +186,24 @@ export const getGalleryItems = cached(
 export async function getGalleryImages(): Promise<MediaImage[]> {
     return (await getGalleryItems()).map((g) => ({ altText: g.alt, mediaItemUrl: g.url }));
 }
+
+// ------------------------------------------------------------------ recent bookings
+/** Newest real bookings entered in Admin → Recent Bookings (last 30 days, max 20). */
+export const getRecentBookings = cached(
+    async (): Promise<CmsRecentBooking[]> => {
+        const snap = await db().collection("recentBookings").orderBy("date", "desc").limit(20).get();
+        const cutoff = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+        return snap.docs
+            .map((d) => {
+                const b = d.data();
+                return { id: d.id, name: b.name ?? "", area: b.area ?? "", service: b.service ?? "", pet: b.pet ?? "", date: b.date ?? "" };
+            })
+            .filter((b) => b.name && b.date >= cutoff);
+    },
+    "recent-bookings",
+    CMS_TAGS.bookings,
+    [],
+);
 
 // ------------------------------------------------------------------ pages
 export const getPageByUri = cached(

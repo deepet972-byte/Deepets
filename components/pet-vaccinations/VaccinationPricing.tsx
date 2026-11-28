@@ -9,12 +9,12 @@ const PACKAGES = {
         {
             name: "Puppy Vaccination Package",
             oldPrice: "7,999",
-            price: "5,999",
+            price: "7,499",
             features: [
                 "35th day: Puppy DP",
-                "50th day: DHPPIL",
+                "50th day: 9-in-1 (DHPPiL)",
                 "60th day: Canine Corona",
-                "71th day: DHPPIL (booster)",
+                "71th day: 9-in-1 (booster)",
                 "90th day: Canine Corona (booster)",
                 "90th day: Anti Rabies",
                 "120th day: Anti Rabies booster",
@@ -43,7 +43,7 @@ const PACKAGES = {
         {
             name: "Kitten Vaccination Package",
             oldPrice: "4,999",
-            price: "3,999",
+            price: "4,799",
             features: [
                 "60th day: Tricat",
                 "90th day: Tricat booster",
@@ -57,7 +57,7 @@ const PACKAGES = {
         {
             name: "Adult Cat Vaccination Package",
             oldPrice: "1,999",
-            price: "1,799",
+            price: "2,199",
             features: [
                 "Tricat",
                 "Anti Rabies",
@@ -71,28 +71,23 @@ const PACKAGES = {
 
 const INDIVIDUAL_SERVICES = {
     dog: [
+        { name: "Vet Home Visit & Consultation", price: "499" },
+        { name: "Blood Test (CBC, LFT & KFT)", price: "2,500" },
+        { name: "Anti Rabies", price: "1,000" },
+        { name: "9-in-1 (DHPPiL)", price: "1,300" },
+        { name: "Canine Corona", price: "1,300" },
+        { name: "Kennel Cough", price: "1,500" },
+        { name: "Puppy DP", price: "1,199" },
         { name: "Rapid Kit Test for Parvo", price: "1,199" },
         { name: "Rapid Kit Test for Distemper", price: "1,999" },
-        { name: "Puppy DP", price: "1,199" },
-        { name: "Anti Rabies", price: "799" },
-        { name: "DHPPIL (10 in 1)", price: "1,199" },
-        { name: "Kennel Cough", price: "1,499" },
-        { name: "Canine Corona", price: "1,199" },
-        { name: "Consultation", price: "799" },
-        { name: "Deworming - Puppy/Adult", price: "299 / 499" },
-        { name: "Tricat", price: "1,199" }
+        { name: "Deworming - Puppy/Adult", price: "299 / 499" }
     ],
     cat: [
-        { name: "Rapid Kit Test for Parvo", price: "1,199" },
-        { name: "Rapid Kit Test for Distemper", price: "1,999" },
-        { name: "Puppy DP", price: "1,199" },
-        { name: "Anti Rabies", price: "799" },
-        { name: "DHPPIL (10 in 1)", price: "1,199" },
-        { name: "Kennel Cough", price: "1,499" },
-        { name: "Canine Corona", price: "1,199" },
-        { name: "Consultation", price: "799" },
-        { name: "Deworming - Kitten/Adult", price: "299 / 499" },
-        { name: "Tricat", price: "1,199" }
+        { name: "Vet Home Visit & Consultation", price: "499" },
+        { name: "Blood Test (CBC, LFT & KFT)", price: "2,500" },
+        { name: "Tricat", price: "1,500" },
+        { name: "Anti Rabies", price: "1,000" },
+        { name: "Deworming - Kitten/Adult", price: "299 / 499" }
     ]
 };
 
@@ -146,8 +141,7 @@ export function VaccinationPricing() {
                                     <div className="space-y-4">
                                         <h3 className="text-3xl font-serif font-bold">{pkg.name}</h3>
                                         <div className="flex items-baseline gap-4">
-                                            <span className="text-gray-300 line-through text-lg">Rs. {pkg.oldPrice}</span>
-                                            <div className="text-5xl font-black">₹{pkg.price}<span className="text-sm font-bold text-white/50 lowercase ml-2">per session</span></div>
+                                                                                        <div className="text-5xl font-black">₹{pkg.price}<span className="text-sm font-bold text-white/50 lowercase ml-2">per session</span></div>
                                         </div>
                                     </div>
 

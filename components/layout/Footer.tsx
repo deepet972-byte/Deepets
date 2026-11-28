@@ -64,10 +64,11 @@ export function Footer() {
     return (
         <footer className="bg-[#003451] text-white pt-10 pb-24 md:pb-8 relative overflow-hidden border-t border-white/10">
             <div className="container mx-auto px-4 md:px-6 relative z-10 max-w-7xl">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 mb-8">
+                {/* Two columns on phones (links + contact side by side) to keep the footer short */}
+                <div className="grid grid-cols-[2fr_3fr] md:grid-cols-2 lg:grid-cols-12 gap-x-4 gap-y-6 md:gap-8 mb-6 md:mb-8">
 
                     {/* Brand Column */}
-                    <div className="lg:col-span-4 space-y-4">
+                    <div className="col-span-2 md:col-span-1 lg:col-span-4 space-y-3 md:space-y-4">
                         <Link href="/" className="inline-block">
                             <div className="relative h-10 w-48">
                                 <Image
@@ -142,9 +143,9 @@ export function Footer() {
                             )}
 
                             {email && (
-                                <a href={`mailto:${email}`} className="flex items-center gap-2 text-white/80 hover:text-[#bfe37f] transition-colors">
-                                    <Mail className="w-4 h-4 text-[#bfe37f]" />
-                                    <span>{email}</span>
+                                <a href={`mailto:${email}`} className="flex items-center gap-2 text-white/80 hover:text-[#bfe37f] transition-colors min-w-0">
+                                    <Mail className="w-4 h-4 text-[#bfe37f] shrink-0" />
+                                    <span className="break-all">{email}</span>
                                 </a>
                             )}
 
@@ -156,7 +157,7 @@ export function Footer() {
                     </div>
 
                     {/* Locations */}
-                    <div className="lg:col-span-3 space-y-3">
+                    <div className="col-span-2 md:col-span-1 lg:col-span-3 space-y-3">
                         <h4 className="text-sm font-bold uppercase tracking-wider text-[#bfe37f]">Clinic Branches</h4>
                         <div className="space-y-3 text-xs">
                             {locations.map((loc) => (

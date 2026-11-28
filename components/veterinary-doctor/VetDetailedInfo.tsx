@@ -30,7 +30,7 @@ export function VetDetailedInfo() {
                         >
                             <h2 className="text-3xl font-serif text-[#003451] font-bold">What does a veterinary doctor do?</h2>
                             <p className="text-gray-600 leading-relaxed">
-                                From routine checkups to specialized surgery, they diagnose ailments, prescribe drugs, analyze tests, and guide pet owners on proper care to maintain animal health.
+                                From routine checkups to specialized surgery, they diagnose ailments, plan treatment, analyze tests, and guide pet owners on proper care to maintain animal health.
                             </p>
                         </motion.div>
                     </div>
@@ -281,8 +281,8 @@ export function VetDetailedInfo() {
                                 </p>
                                 <ul className="space-y-3 mt-auto">
                                     {[
-                                        "Internal Deworming with Syrup (Puppy/kitten)",
-                                        "Internal Deworming with Tablet (Adult dog/cat)"
+                                        "Internal deworming for puppies & kittens",
+                                        "Internal deworming for adult dogs & cats"
                                     ].map((item, i) => (
                                         <li key={i} className="flex items-start gap-3">
                                             <div className="mt-1 flex-shrink-0">
@@ -306,11 +306,10 @@ export function VetDetailedInfo() {
                                 </p>
                                 <ul className="space-y-3 mt-auto">
                                     {[
-                                        "External parasite control with injection",
-                                        "External parasite control with tablet",
-                                        "External parasite control with medicated bath",
-                                        "External parasite control with Spot on",
-                                        "External parasite control with medicated Powder, Spray"
+                                                                                "Long-lasting tick & flea protection plans",
+                                        "Anti-tick & flea bath",
+                                        "Spot-on tick & flea treatment",
+                                        "Anti-tick & flea powder and spray"
                                     ].map((item, i) => (
                                         <li key={i} className="flex items-start gap-3">
                                             <div className="mt-1 flex-shrink-0">

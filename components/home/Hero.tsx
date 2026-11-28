@@ -145,8 +145,9 @@ export function Hero() {
                         >
                             <h1 className="text-3xl sm:text-4xl lg:text-[2.25rem] xl:text-[2.85rem] font-serif text-white leading-[1.15]">
                                 Professional Vet & <br />
-                                <span className="text-[#bfe37f]">Pet Care at Your Home, <br />Just ₹199/-</span>
+                                <span className="text-[#bfe37f]">Pet Care at Your Home, <br />Just ₹199/-<sup className="text-[0.45em] align-super">*</sup></span>
                             </h1>
+                            <p className="mt-1.5 text-[11px] text-white/60">*At select locations. Standard home visit &amp; consultation ₹499.</p>
                         </motion.div>
                     </div>
 

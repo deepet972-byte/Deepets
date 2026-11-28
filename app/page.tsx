@@ -11,8 +11,9 @@ import { FAQ } from "@/components/home/FAQ";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MobileStickyCTA } from "@/components/layout/MobileStickyCTA";
-import { ClientWall } from "@/components/home/ClientWall";
+import { RecentBookingsStrip } from "@/components/home/RecentBookingsStrip";
 import { PetCareIntro } from "@/components/home/PetCareIntro";
+import { GalleryStrip } from "@/components/home/GalleryStrip";
 import { SeoHead } from "@/components/seo/SeoHead";
 
 export default function Home() {
@@ -21,7 +22,7 @@ export default function Home() {
       <SeoHead uri="home" />
       <Navbar />
       <Hero />
-      <ClientWall />
+      <RecentBookingsStrip />
       <DoctorsSection />
       <HowItWorks />
       <Services />
@@ -30,6 +31,7 @@ export default function Home() {
       <PetCareIntro />
       <OfferBlock />
       <Testimonials />
+      <GalleryStrip />
       <BookingSection />
       <FAQ />
       <Footer />

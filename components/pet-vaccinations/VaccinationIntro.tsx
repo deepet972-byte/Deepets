@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 const FAQS = [
     {
         q: "What are the pet vaccination prices?",
-        a: "Our prices are very transparent and competitive. Individual vaccines start from Rs. 299, and full packages start from Rs. 1,799."
+        a: "Our prices are very transparent and competitive. Individual vaccines start from Rs. 1,000 (Anti Rabies), and full packages start from Rs. 2,199 (Cat Vaccination). Home visit & consultation is Rs. 499."
     },
     {
         q: "Can I get my pet vaccinated at home?",

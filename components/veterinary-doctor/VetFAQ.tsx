@@ -14,8 +14,8 @@ const FAQS = [
         answer: "Yes the vet will visit your home for the pet's health as per your decided time. Or in case of any emergency you can inform them for further suitable dates so that they can book the dates for you."
     },
     {
-        question: "Will vet carry all the necessary equipments and medicine?",
-        answer: "Once you are done with the session bookings, our expert pet doctor home visit you with all the necessary equipments and medicine. So that the treatment can be processed properly and if anything needs more focused treatment then your pet will be suggested to get treatment done through vet's clinic."
+        question: "Will the vet carry all the necessary equipment and clinical supplies?",
+        answer: "Once you are done with the session bookings, our expert pet doctor visits your home with all the necessary equipment and clinical supplies. So that the treatment can be processed properly and if anything needs more focused treatment then your pet will be suggested to get treatment done through vet's clinic."
     },
     {
         question: "How much is the charge for veterinary doctor home visit?",
@@ -23,7 +23,7 @@ const FAQS = [
     },
     {
         question: "How often should I visit cheap vet near me?",
-        answer: "A health checkup for your pet is really important. However the checkup interval can be different according to the pet. Make sure to book a consultation with vet doctor and they can suggest you the right interval for the checkup. However, it depends on weekly to monthly checkups but if your pet has some health conditions then you need to book the vet's appointment according to their prescribed time."
+        answer: "A health checkup for your pet is really important. However the checkup interval can be different according to the pet. Make sure to book a consultation with vet doctor and they can suggest you the right interval for the checkup. However, it depends on weekly to monthly checkups but if your pet has some health conditions then you need to book the vet's appointment according to the schedule the vet recommends."
     },
     {
         question: "How to choose a best veterinary doctor for your pet?",
