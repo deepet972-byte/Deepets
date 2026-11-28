@@ -19,15 +19,16 @@ export function ClientWall({ bookings }: { bookings: CmsRecentBooking[] }) {
     const loop = [...base, ...base];
 
     return (
-        <section aria-label="Recent bookings" className="bg-slate-50/90 py-3 overflow-hidden relative border-y border-slate-200/60">
-            {/* Gradient edge masks */}
-            <div className="absolute left-0 top-0 bottom-0 w-20 md:w-32 bg-gradient-to-r from-slate-50 to-transparent z-10 pointer-events-none" />
-            <div className="absolute right-0 top-0 bottom-0 w-20 md:w-32 bg-gradient-to-l from-slate-50 to-transparent z-10 pointer-events-none" />
-
+        <section aria-label="Recent bookings" className="bg-slate-50 py-3 overflow-hidden border-y border-slate-200/60">
             <div className="flex items-center">
-                <span className="hidden md:inline-flex shrink-0 relative z-20 ml-4 mr-1 text-[10px] font-bold uppercase tracking-wider text-slate-500 bg-slate-50 pr-2">
+                {/* Fixed label with its own space; the cards scroll only to its right */}
+                <span className="hidden md:inline-flex shrink-0 items-center self-stretch pl-5 pr-4 mr-1 border-r border-slate-200 text-[10px] font-bold uppercase tracking-wider text-slate-500">
                     Recent bookings
                 </span>
+                <div className="relative flex-1 min-w-0 overflow-hidden">
+                {/* Gradient edge masks */}
+                <div className="absolute left-0 top-0 bottom-0 w-10 md:w-16 bg-gradient-to-r from-slate-50 to-transparent z-10 pointer-events-none" />
+                <div className="absolute right-0 top-0 bottom-0 w-20 md:w-32 bg-gradient-to-l from-slate-50 to-transparent z-10 pointer-events-none" />
                 <motion.div
                     initial={{ x: 0 }}
                     animate={{ x: "-50%" }}
@@ -59,6 +60,7 @@ export function ClientWall({ bookings }: { bookings: CmsRecentBooking[] }) {
                         </div>
                     ))}
                 </motion.div>
+                </div>
             </div>
         </section>
     );
